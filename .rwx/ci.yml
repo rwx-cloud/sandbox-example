@@ -1,0 +1,52 @@
+on:
+  cli:
+    init:
+      commit-sha: ${{ event.git.sha }}
+  github:
+    push:
+      init:
+        commit-sha: ${{ event.git.sha }}
+
+base:
+  image: ubuntu:24.04
+  config: rwx/base 1.1.0
+
+tasks:
+  - key: code
+    call: git/clone 2.0.7
+    with:
+      repository: https://github.com/rwx-cloud/sandbox-example
+      ref: ${{ init.commit-sha }}
+
+  - key: tool-versions
+    use: code
+    call: rwx/tool-versions 1.0.7
+    filter:
+      - .tool-versions
+
+  - key: node
+    use: tool-versions
+    call: nodejs/install 1.1.14
+    with:
+      node-version: ${{ tasks.tool-versions.values.nodejs }}
+
+  - key: node-modules
+    use: [code, node]
+    run: npm install
+    filter:
+      - package.json
+      - package-lock.json
+
+  - key: test
+    use: node-modules
+    run: npm test -- --json --outputFile=test-results.json
+    outputs:
+      test-results:
+        - path: test-results.json
+
+  - key: lint
+    use: node-modules
+    run: npm run lint
+    outputs:
+      problems:
+        - matcher: eslint

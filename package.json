@@ -1,0 +1,27 @@
+{
+  "name": "sandbox-example",
+  "version": "1.0.0",
+  "description": "A Node.js example for demonstrating RWX cloud sandboxes",
+  "main": "src/index.js",
+  "scripts": {
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "lint": "eslint src/**/*.js test/**/*.js",
+    "lint:fix": "eslint src/**/*.js test/**/*.js --fix",
+    "start": "node src/index.js",
+    "dev": "node src/index.js"
+  },
+  "keywords": ["rwx", "sandbox", "nodejs", "testing"],
+  "author": "RWX",
+  "license": "MIT",
+  "devDependencies": {
+    "eslint": "^8.57.0",
+    "jest": "^29.7.0"
+  },
+  "dependencies": {
+    "lodash": "^4.17.21"
+  },
+  "jest": {
+    "testEnvironment": "node"
+  }
+}
